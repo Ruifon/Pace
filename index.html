@@ -99,6 +99,50 @@ main{flex:1;overflow:auto;padding:0 16px calc(92px + var(--safe-b))}
 .focus ul{margin:0;padding-left:18px;font-size:13px;line-height:1.5}
 .focus li{margin:4px 0}
 .focus .doc{color:var(--hot);font-size:12px}
+#gpsChip{padding:5px 8px;font-size:11px;max-width:100px}
+header{gap:8px}
+#gpsTxt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:78px;display:inline-block}
+header h1{min-width:0}
+.shi .gq{display:inline;color:var(--mut);margin:0;font-size:12px}
+.gear{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--mut);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.gear svg{width:18px;height:18px}
+.actseg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px}
+.actseg button{padding:10px;border-radius:9px;border:0;background:none;color:var(--mut);font:600 14px Inter,sans-serif;cursor:pointer}
+.actseg button.on{background:var(--card2);color:var(--txt)}
+.vizrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vizcard{text-align:center;margin-bottom:12px;padding:14px 10px}
+.viz{width:100%;max-width:120px;height:150px;display:block;margin:8px auto 6px}
+.viz rect,.viz path.wave{transition:y .6s ease}
+.wave{animation:wv 2.4s linear infinite}
+@keyframes wv{from{transform:translateX(0)}to{transform:translateX(50px)}}
+.vnum{font-size:26px;font-weight:600}
+.vnum small{font-size:13px;color:var(--mut);font-weight:500}
+.vpct{font-size:12px;color:var(--acc2);margin-top:2px}
+.wbtn{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.wbtn button{padding:10px 4px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--txt);font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:20px}
+.wbtn button b{font-size:12px}
+.wbtn button small{font-size:10px;color:var(--mut)}
+.wbtn button:active{transform:scale(.95)}
+.tkmeal{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.tkmeal .row b{font-size:14px}
+.xrow{padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.hist7{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.hist7 small{font-size:10px;color:var(--mut);line-height:1.2}
+.hist7 .pair{display:flex;gap:3px;height:70px;align-items:flex-end;justify-content:center;margin-bottom:4px}
+.mb{width:11px;height:100%;background:var(--card2);border-radius:4px;display:flex;align-items:flex-end;overflow:hidden}
+.mbf{width:100%;border-radius:4px}
+.lg{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:middle}
+.imcbar{position:relative;display:flex;height:12px;border-radius:6px;overflow:visible;margin-top:12px}
+.imcbar span:first-child{border-radius:6px 0 0 6px}.imcbar span:nth-child(5){border-radius:0 6px 6px 0}
+.imcbar i{position:absolute;top:-5px;width:4px;height:22px;background:var(--txt);border-radius:2px;transform:translateX(-2px);box-shadow:0 0 0 2px var(--bg)}
+.ixr{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;gap:10px}
+.ixr small{display:block;font-size:11px;color:var(--mut);margin-top:2px}
+.rk{font-size:12px;font-weight:700;padding:4px 9px;border-radius:99px;white-space:nowrap}
+.rk.ok{background:#7cc24326;color:#9be15d}.rk.md{background:#f5b80026;color:#f5b800}.rk.hi{background:#ff5a1f26;color:#ff7a45}
+.dl{font-style:normal;font-size:11px;font-weight:700;margin-left:4px}.dl.up{color:#7cc243}.dl.dn{color:#ff7a45}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.chips button{padding:6px 10px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--mut);font:600 12px Inter,sans-serif;cursor:pointer}
+.chips button.on{border-color:var(--acc2);color:var(--txt)}
 .shopcard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:var(--txt);cursor:pointer;border-color:color-mix(in srgb,var(--acc2) 40%,var(--line))}
 .shopcard b{display:block;font-size:15px}
 .shopcard span{display:block;font-size:12px;color:var(--mut);margin-top:3px}
@@ -230,8 +274,8 @@ input:focus,textarea:focus{outline:2px solid var(--acc);border-color:transparent
 </head>
 <body>
 <header>
-  <h1><img src="data:image/webp;base64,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" alt="" style="width:34px;height:34px;border-radius:9px"><span style="display:flex;flex-direction:column;line-height:1"><span style="font-family:'Barlow Condensed',sans-serif;font-size:24px;letter-spacing:2px">PACE</span><span style="font-size:8.5px;letter-spacing:.8px;color:var(--mut);font-weight:600;margin-top:3px;white-space:nowrap"><b style="color:var(--acc2)">P</b>REPARO · <b style="color:var(--acc2)">A</b>ÇÃO · <b style="color:var(--acc2)">C</b>ONTROLE · <b style="color:var(--acc2)">E</b>XCELÊNCIA</span></span></h1>
-  <div class="chip" id="gpsChip"><span class="dot"></span><span id="gpsTxt">Sem GPS</span></div>
+  <h1><img src="data:image/webp;base64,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" alt="" style="width:34px;height:34px;border-radius:9px"><span style="display:flex;flex-direction:column;line-height:1"><span style="font-family:'Barlow Condensed',sans-serif;font-size:24px;letter-spacing:2px">PACE</span><span style="font-size:8px;letter-spacing:.3px;color:var(--mut);font-weight:600;margin-top:3px;white-space:nowrap"><b style="color:var(--acc2)">P</b>REPARO · <b style="color:var(--acc2)">A</b>ÇÃO · <b style="color:var(--acc2)">C</b>ONTROLE · <b style="color:var(--acc2)">E</b>XCELÊNCIA</span></span></h1>
+  <div style="display:flex;gap:8px;align-items:center"><button class="gear" id="setBtn" aria-label="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button><div class="chip" id="gpsChip"><span class="dot"></span><span id="gpsTxt">Sem GPS</span></div></div>
 </header>
 
 <main>
@@ -290,11 +334,17 @@ input:focus,textarea:focus{outline:2px solid var(--acc);border-color:transparent
   <!-- DIETA -->
   <section class="view" id="v-diet"><div id="dietBox"></div></section>
 
+  <!-- CORPO -->
+  <section class="view" id="v-body"><div id="bodyBox"></div></section>
+
   <!-- AJUSTES -->
   <section class="view" id="v-set"><div id="setBox"></div></section>
 
   <!-- ATIVIDADES -->
   <section class="view" id="v-act">
+    <div class="actseg" id="actSeg"><button data-t="runs" class="on">🏃 Corridas</button><button data-t="today">💧 Diário</button></div>
+    <div id="actToday" style="display:none"></div>
+    <div id="actRuns">
     <div class="card">
       <div class="row"><button class="wnav" id="wPrev" aria-label="Semana anterior">‹</button><div style="text-align:center;flex:1"><div class="lbl" id="wkTitle">Esta semana</div><div class="u" id="wkRange" style="font-size:12px;color:var(--mut);margin-top:2px"></div></div><button class="wnav" id="wNext" aria-label="Próxima semana">›</button></div>
       <div class="wk">
@@ -309,6 +359,7 @@ input:focus,textarea:focus{outline:2px solid var(--acc);border-color:transparent
     <div class="row" style="margin:0 2px 10px"><div class="lbl" id="listTitle" style="flex:1;min-width:0;line-height:1.4">Todas as corridas</div><div style="display:flex;gap:14px;white-space:nowrap;font-size:13px"><button class="linkbtn" id="clearDay" style="display:none">Ver todas</button><button class="linkbtn" id="addManual">+ Corrida manual</button></div></div>
     <div id="list"></div>
     <div class="store" id="storeNote"></div>
+    </div>
   </section>
 </main>
 
@@ -318,7 +369,7 @@ input:focus,textarea:focus{outline:2px solid var(--acc);border-color:transparent
   <button data-v="wk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/></svg>Treino</button>
   <button data-v="diet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 7c-3-3-8-1-8 4 0 5 4 10 8 10s8-5 8-10c0-5-5-7-8-4z"/><path d="M12 7c0-2 1-4 3-5"/></svg>Dieta</button>
   <button data-v="act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Atividades</button>
-  <button data-v="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Ajustes</button>
+  <button data-v="body"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="2.5"/><path d="M12 8v7M8 10l4-2 4 2M9.5 22l2.5-7 2.5 7"/></svg>Corpo</button>
 </nav>
 
 <!-- Sheet -->
@@ -1836,10 +1887,199 @@ function renderShop(){
 
 try{ window.__paceDiet={dTargets,dietDay,mac,allowed,dCarbFactor,RESTR,buildShop,dietMonth}; }catch(e){}
 
+// ---------- diário: água (garrafa) e comida (alface) ----------
+const dkey = d => { d=d||new Date(); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; };
+function logAll(){ return ls.get('pace_log')||{}; }
+function logDay(k){ const L=logAll(); return L[k] || {w:[], e:{}, x:[]}; }
+function saveLogDay(k,o){ const L=logAll(); L[k]=o; const ks=Object.keys(L).sort(); while(ks.length>400) delete L[ks.shift()]; ls.set('pace_log',L); }
+function waterGoal(){ const P=ls.get('pace_diet'); if(P){ try{ return Math.round(dTargets(P).agua*1000); }catch(e){} } return Math.round(kgUse()*35/50)*50; }
+function todayPlan(){ const P=ls.get('pace_diet'); if(!P) return null; const T=dTargets(P); const now=new Date(); const day=dietDay(P,T,now.getDay(),dietMonth(P,now));
+  const kcal=Math.round(day.reduce((a,m)=>a+m.rows.reduce((b,r)=>b+mac(r.id,r.g).k,0),0)); return {P,T,day,kcal}; }
+function eatenKcal(o){ return Math.round(Object.values(o.e||{}).reduce((a,b)=>a+b,0) + (o.x||[]).reduce((a,b)=>a+(+b.k||0),0)); }
+
+function bottleSVG(pct){ const p=Math.max(0,Math.min(1,pct)); const top=150-128*p;
+  return `<svg viewBox="0 0 100 160" class="viz"><defs><clipPath id="btl"><path d="M38 18h24v10q0 8 12 16q8 6 8 18v84q0 12-12 12H30q-12 0-12-12V62q0-12 8-18q12-8 12-16z"/></clipPath>
+    <linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6cc6ff"/><stop offset="1" stop-color="#1f7fd6"/></linearGradient></defs>
+    <path d="M38 18h24v10q0 8 12 16q8 6 8 18v84q0 12-12 12H30q-12 0-12-12V62q0-12 8-18q12-8 12-16z" fill="var(--card2)"/>
+    <g clip-path="url(#btl)"><rect x="0" y="${top}" width="100" height="160" fill="url(#wg)"/>
+      ${p>0&&p<1?`<path class="wave" d="M-50 ${top} q12.5 -5 25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 v8 h-175z" fill="#8fd6ff" opacity=".7"/>`:''}
+      <rect x="26" y="58" width="6" height="80" rx="3" fill="#fff" opacity=".18"/></g>
+    <path d="M38 18h24v10q0 8 12 16q8 6 8 18v84q0 12-12 12H30q-12 0-12-12V62q0-12 8-18q12-8 12-16z" fill="none" stroke="var(--mut)" stroke-width="2.5" opacity=".7"/>
+    <rect x="36" y="4" width="28" height="15" rx="4" fill="var(--acc)"/></svg>`; }
+function lettuceSVG(pct){ const p=Math.max(0,Math.min(1,pct)); const top=150-140*p;
+  const leaves=`<circle cx="60" cy="96" r="44"/><circle cx="30" cy="80" r="26"/><circle cx="90" cy="80" r="26"/><circle cx="60" cy="52" r="30"/><circle cx="38" cy="114" r="24"/><circle cx="82" cy="114" r="24"/><circle cx="44" cy="44" r="18"/><circle cx="76" cy="44" r="18"/>`;
+  return `<svg viewBox="0 0 120 150" class="viz"><defs><clipPath id="lfc"><rect x="0" y="${top}" width="120" height="160"/></clipPath>
+    <radialGradient id="lg" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="#c8f07a"/><stop offset=".6" stop-color="#7cc243"/><stop offset="1" stop-color="#3f8a1f"/></radialGradient></defs>
+    <g fill="var(--card2)" stroke="var(--line)" stroke-width="2">${leaves}</g>
+    <g clip-path="url(#lfc)"><g fill="url(#lg)" stroke="#2f6e16" stroke-width="1.5">${leaves}</g></g>
+    <g stroke="#e9ffd0" stroke-width="2" fill="none" opacity="${p>0?.75:.25}" stroke-linecap="round"><path d="M60 140V50"/><path d="M60 110l-22-18M60 110l22-18M60 86l-16-16M60 86l16-16M60 66l-10-10M60 66l10-10"/></g></svg>`; }
+
+let ACT = { tab: ls.get('pace_acttab') || 'runs' };
+function setActTab(t){ ACT.tab=t; ls.set('pace_acttab',t); document.querySelectorAll('#actSeg button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  $('#actRuns').style.display = t==='runs'?'':'none'; $('#actToday').style.display = t==='today'?'':'none';
+  if(t==='runs') renderActs(); else renderToday(); }
+document.querySelectorAll('#actSeg button').forEach(b=>b.onclick=()=>setActTab(b.dataset.t));
+
+function renderToday(){
+  const box=$('#actToday'); const k=dkey(); const o=logDay(k); const plan=todayPlan();
+  const wg=waterGoal(), wml=(o.w||[]).reduce((a,b)=>a+b,0), wp=wml/wg;
+  const goalK = plan ? plan.kcal : null, ek=eatenKcal(o), fp = goalK ? ek/goalK : 0;
+  if(plan && o.p!==plan.kcal){ o.p=plan.kcal; saveLogDay(k,o); }
+  if(o.wg!==wg){ o.wg=wg; saveLogDay(k,o); }
+  let h=`<div class="vizrow">
+    <div class="card vizcard"><div class="lbl">💧 Água</div>${bottleSVG(wp)}<div class="vnum num">${(wml/1000).toLocaleString('pt-BR',{maximumFractionDigits:2})}<small> / ${(wg/1000).toLocaleString('pt-BR',{maximumFractionDigits:1})} L</small></div><div class="vpct">${Math.round(wp*100)}%${wp>=1?' · meta batida! 🎉':''}</div></div>
+    <div class="card vizcard"><div class="lbl">🥬 Comida</div>${lettuceSVG(fp)}<div class="vnum num">${ek}<small>${goalK?` / ${goalK} kcal`:' kcal'}</small></div><div class="vpct">${goalK?Math.round(fp*100)+'% do plano':'sem dieta gerada'}</div></div></div>
+    <div class="card"><div class="lbl" style="margin-bottom:10px">Registrar água</div><div class="wbtn">
+      <button data-ml="200">🥛<b>Copo</b><small>200 ml</small></button><button data-ml="300">🥤<b>Copo grande</b><small>300 ml</small></button><button data-ml="500">🍶<b>Garrafa</b><small>500 ml</small></button><button data-ml="0">✏️<b>Outro</b><small>valor</small></button></div>
+      ${(o.w||[]).length?`<div class="row" style="margin-top:10px"><div style="font-size:12px;color:var(--mut)">${o.w.length} registro${o.w.length>1?'s':''} hoje · ${Math.max(0,wg-wml)>0?`faltam ${((wg-wml)/1000).toLocaleString('pt-BR',{maximumFractionDigits:2})} L`:'meta cumprida'}</div><button class="linkbtn" id="wUndo">Desfazer último</button></div>`:''}</div>`;
+  if(plan){
+    h+=`<div class="card"><div class="row"><div class="lbl">O que comi hoje</div><span style="font-size:12px;color:var(--mut)">${WD[new Date().getDay()]} · ${goalK} kcal planejadas</span></div>`;
+    plan.day.forEach(m=>{ const [nm,ic]=MEALS[m.k]; const keys=m.rows.map(r=>`${m.k}|${r.si}|${r.id}`); const all=keys.length && keys.every(x=>o.e[x]!=null);
+      h+=`<div class="tkmeal"><div class="row"><b>${ic} ${nm}</b><button class="linkbtn" data-all="${m.k}">${all?'Desmarcar':'Comi tudo'}</button></div>
+        ${m.rows.map(r=>{ const kk=`${m.k}|${r.si}|${r.id}`, on=o.e[kk]!=null, kc=Math.round(mac(r.id,r.g).k); return `<button class="shi ${on?'ok':''}" data-e="${kk}" data-kc="${kc}"><span class="cb">${on?'✓':''}</span><div><b>${FOOD[r.id][0]}</b><span>${fmtQty(r.id,r.g)} · ${kc} kcal</span></div></button>`; }).join('')}</div>`; });
+    h+=`</div>`;
+  } else h+=`<div class="card"><div style="font-size:13px;color:var(--mut);line-height:1.5">Gere sua dieta na aba <b>Dieta</b> para marcar as refeições do cardápio. Enquanto isso, registre o que comeu em "fora do plano".</div></div>`;
+  h+=`<div class="card"><div class="row"><div class="lbl">Fora do plano</div><button class="linkbtn" id="xAdd">+ Adicionar</button></div>
+    ${(o.x||[]).length? o.x.map((x,i)=>`<div class="row xrow"><span>${x.n}</span><span class="num">${x.k} kcal <button class="linkbtn" data-xd="${i}" style="color:var(--mut)">✕</button></span></div>`).join('') : '<div style="font-size:12px;color:var(--mut);margin-top:6px">Lanche, doce, bebida… tudo que não estava no cardápio.</div>'}</div>`;
+  // histórico 7 dias
+  const L=logAll(); const days=[]; for(let i=6;i>=0;i--){ const d=new Date(); d.setDate(d.getDate()-i); const kk=dkey(d), x=L[kk]||{}; const wm=(x.w||[]).reduce((a,b)=>a+b,0), ww=x.wg||wg; days.push({d, w:wm/ww, f: x.p? eatenKcal(x)/x.p : (eatenKcal(x)?1:0), wl:wm, fk:eatenKcal(x)}); }
+  const bar=(v,c)=>`<div class="mb"><div class="mbf" style="height:${Math.min(100,Math.round(v*100))}%;background:${c}"></div></div>`;
+  h+=`<div class="card"><div class="lbl" style="margin-bottom:10px">Últimos 7 dias</div>
+    <div class="hist7">${days.map(x=>`<div><div class="pair">${bar(x.w,'#3ba7ff')}${bar(x.f,'#7cc243')}</div><small>${WD[x.d.getDay()][0]}<br>${pad(x.d.getDate())}</small></div>`).join('')}</div>
+    <div class="row" style="margin-top:10px;font-size:12px;color:var(--mut)"><span><i class="lg" style="background:#3ba7ff"></i>água (% da meta)</span><span><i class="lg" style="background:#7cc243"></i>comida (% do plano)</span></div>
+    <div style="font-size:12px;color:var(--mut);margin-top:8px">Média de água: ${(days.reduce((a,x)=>a+x.wl,0)/7/1000).toLocaleString('pt-BR',{maximumFractionDigits:1})} L/dia · dias com a meta de água: ${days.filter(x=>x.w>=1).length}/7</div></div>`;
+  box.innerHTML=h;
+  box.querySelectorAll('[data-ml]').forEach(b=>b.onclick=()=>{ const ml=+b.dataset.ml; if(!ml){ openWater(); return; } addWater(ml); });
+  if($('#wUndo')) $('#wUndo').onclick=()=>{ const x=logDay(k); x.w.pop(); saveLogDay(k,x); renderToday(); };
+  box.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{ const x=logDay(k), kk=b.dataset.e; if(x.e[kk]!=null) delete x.e[kk]; else { x.e[kk]=+b.dataset.kc; buzz(15); } saveLogDay(k,x); renderToday(); });
+  box.querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>{ const x=logDay(k); const m=plan.day.find(y=>y.k===b.dataset.all); const keys=m.rows.map(r=>[`${m.k}|${r.si}|${r.id}`, Math.round(mac(r.id,r.g).k)]);
+    const all=keys.every(([kk])=>x.e[kk]!=null); keys.forEach(([kk,kc])=>{ if(all) delete x.e[kk]; else x.e[kk]=kc; }); if(!all) buzz(20); saveLogDay(k,x); renderToday(); });
+  $('#xAdd').onclick=openExtra;
+  box.querySelectorAll('[data-xd]').forEach(b=>b.onclick=()=>{ const x=logDay(k); x.x.splice(+b.dataset.xd,1); saveLogDay(k,x); renderToday(); });
+}
+function addWater(ml){ const k=dkey(), x=logDay(k), before=(x.w||[]).reduce((a,b)=>a+b,0); x.w=(x.w||[]).concat([ml]); saveLogDay(k,x); buzz(20);
+  const g=waterGoal(); if(before<g && before+ml>=g) toast('Meta de água batida! 💧🎉'); else toast(`+${ml} ml`); renderToday(); }
+function openWater(){ openSheet(`<h2>Registrar água</h2><label class="f">Quantidade (ml)</label><input id="wIn" inputmode="numeric" placeholder="Ex.: 750">
+  <div class="actions"><button class="btn sec" id="wC">Cancelar</button><button class="btn pri" id="wOk">Adicionar</button></div>`);
+  $('#wC').onclick=closeSheet; $('#wOk').onclick=()=>{ const v=parseInt($('#wIn').value); if(!(v>0&&v<=3000)){ $('#wIn').style.outline='2px solid var(--bad)'; return; } closeSheet(); addWater(v); }; }
+function openExtra(){ openSheet(`<h2>Comi fora do plano</h2><label class="f">O que foi</label><input id="xN" placeholder="Ex.: 2 fatias de pizza">
+  <label class="f">Calorias aproximadas</label><input id="xK" inputmode="numeric" placeholder="Ex.: 550">
+  <div class="store" style="text-align:left;margin:8px 0 0">Referências: pão de queijo médio ~110 · fatia de pizza ~280 · lata de refrigerante ~140 · bombom ~110 · cerveja lata ~150 · hambúrguer de lanchonete ~500.</div>
+  <div class="actions"><button class="btn sec" id="xC">Cancelar</button><button class="btn pri" id="xOk">Adicionar</button></div>`);
+  $('#xC').onclick=closeSheet; $('#xOk').onclick=()=>{ const n=$('#xN').value.trim()||'Extra', kc=parseInt($('#xK').value); if(!(kc>0&&kc<5000)){ $('#xK').style.outline='2px solid var(--bad)'; return; }
+    const k=dkey(), x=logDay(k); x.x=(x.x||[]).concat([{n,k:kc}]); saveLogDay(k,x); closeSheet(); renderToday(); }; }
+
+// ---------- corpo: medições e índices (OMS, Marinha dos EUA / ACE, RCQ, RCE) ----------
+function bodyData(){ const b=ls.get('pace_body')||{base:{}, ms:[]}; const pr=ls.get('pace_diet')||ls.get('pace_profile')||{};
+  b.base=Object.assign({sexo:pr.sexo||'M', altura:pr.altura||'', idade:pr.idade||''}, b.base||{}); return b; }
+function saveBody(b){ b.ms.sort((x,y)=>x.t-y.t); ls.set('pace_body',b); }
+function navyBF(sexo, alt, cint, pesc, quad){
+  if(!(alt&&cint&&pesc)) return null;
+  if(sexo==='M'){ if(cint-pesc<=0) return null; return 495/(1.0324-0.19077*Math.log10(cint-pesc)+0.15456*Math.log10(alt))-450; }
+  if(!quad || cint+quad-pesc<=0) return null; return 495/(1.29579-0.35004*Math.log10(cint+quad-pesc)+0.22100*Math.log10(alt))-450;
+}
+const IMCC=[[18.5,'Abaixo do peso','#3ba7ff'],[25,'Peso normal','#7cc243'],[30,'Sobrepeso','#f5b800'],[35,'Obesidade grau I','#ff8a1f'],[40,'Obesidade grau II','#ff5a1f'],[99,'Obesidade grau III','#d62828']];
+function imcCat(v){ return IMCC.find(c=>v<c[0]); }
+function bfCat(s,v){ const t= s==='M' ? [[6,'Essencial'],[14,'Atleta'],[18,'Boa forma'],[25,'Média'],[99,'Acima do ideal']] : [[14,'Essencial'],[21,'Atleta'],[25,'Boa forma'],[32,'Média'],[99,'Acima do ideal']]; const c=['#3ba7ff','#7cc243','#7cc243','#f5b800','#ff5a1f']; const i=t.findIndex(x=>v<x[0]); return [t[i][1],c[i]]; }
+function idx(m, base){
+  const alt=+base.altura, s=base.sexo, age=+base.idade; const r={};
+  if(m.peso && alt){ r.imc=m.peso/((alt/100)**2); r.pmin=18.5*(alt/100)**2; r.pmax=24.9*(alt/100)**2; }
+  r.bf = m.bf ? +m.bf : navyBF(s,alt,m.cint,m.pesc,m.quad); r.bfSrc = m.bf ? 'bioimpedância' : 'fórmula da Marinha dos EUA';
+  if(r.bf!=null && m.peso){ r.mg=m.peso*r.bf/100; r.mm=m.peso-r.mg; }
+  if(m.cint && m.quad) r.rcq=m.cint/m.quad;
+  if(m.cint && alt) r.rce=m.cint/alt;
+  if(m.peso && alt && age) r.tmb=10*m.peso+6.25*alt-5*age+(s==='M'?5:-161);
+  return r;
+}
+function lineChart(pts, fmt, color){
+  if(pts.length<2) return `<div style="font-size:12px;color:var(--mut);padding:16px 0">Registre pelo menos 2 medições para ver o gráfico.</div>`;
+  const W=340,H=150,pl=8,pr=8,pt=20,pb=24; const xs=pts.map(p=>p.t), ys=pts.map(p=>p.v);
+  let mn=Math.min(...ys), mx=Math.max(...ys); if(mx-mn<1){ mn-=1; mx+=1; } const pad_=(mx-mn)*.15; mn-=pad_; mx+=pad_;
+  const t0=Math.min(...xs), t1=Math.max(...xs)||t0+1; const X=t=>pl+(W-pl-pr)*((t-t0)/((t1-t0)||1)), Y=v=>pt+(H-pt-pb)*(1-(v-mn)/(mx-mn));
+  const d=pts.map((p,i)=>`${i?'L':'M'}${X(p.t).toFixed(1)} ${Y(p.v).toFixed(1)}`).join(' ');
+  const area=d+` L${X(pts[pts.length-1].t).toFixed(1)} ${H-pb} L${X(pts[0].t).toFixed(1)} ${H-pb} Z`;
+  const df=t=>{ const x=new Date(t); return `${pad(x.getDate())}/${pad(x.getMonth()+1)}`; };
+  const first=pts[0], last=pts[pts.length-1], diff=last.v-first.v;
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">
+    <path d="${area}" fill="${color}" opacity=".12"/><path d="${d}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round"/>
+    ${pts.map(p=>`<circle cx="${X(p.t).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="3.5" fill="${color}"/>`).join('')}
+    <text x="${X(last.t)-4}" y="${Y(last.v)-8}" text-anchor="end" fill="var(--txt)" font-size="12" font-weight="700">${fmt(last.v)}</text>
+    <text x="${pl}" y="${H-6}" fill="var(--mut)" font-size="10">${df(first.t)}</text><text x="${W-pr}" y="${H-6}" fill="var(--mut)" font-size="10" text-anchor="end">${df(last.t)}</text></svg>
+    <div style="font-size:12px;color:var(--mut)">Variação no período: <b style="color:var(--txt)">${diff>0?'+':''}${fmt(diff)}</b></div>`;
+}
+let BD = { chart:'peso' };
+function renderBody(){
+  const box=$('#bodyBox'); const B=bodyData(); const base=B.base; const last=B.ms[B.ms.length-1];
+  const fx=(v,d=1)=>v==null?'—':(+v).toFixed(d).replace('.',',');
+  let h=`<div class="card"><div class="row"><div><div class="lbl">Dados base</div><div style="font-size:13px;color:var(--mut);margin-top:4px">${base.sexo==='F'?'Feminino':'Masculino'} · ${base.altura?base.altura+' cm':'altura não informada'} · ${base.idade?base.idade+' anos':'idade não informada'}</div></div><button class="linkbtn" id="bBase">Editar</button></div></div>
+    <button class="btn pri block" id="bNew" style="margin-bottom:12px">＋ Nova medição</button>`;
+  if(!last){ h+=`<div class="empty">Nenhuma medição ainda.<br>Registre peso e medidas (cintura, quadril, pescoço) para ver seus índices corporais e a evolução.</div>`; }
+  else {
+    const r=idx(last,base), prev=B.ms[B.ms.length-2], rp=prev?idx(prev,base):null; const dd=new Date(last.t);
+    const delta=(a,b,d=1,inv)=>{ if(a==null||b==null) return ''; const v=a-b; if(Math.abs(v)<0.05) return ''; const good=inv? v<0 : v>0; return `<i class="dl ${good?'up':'dn'}">${v>0?'▲':'▼'} ${Math.abs(v).toFixed(d).replace('.',',')}</i>`; };
+    const ic=r.imc!=null?imcCat(r.imc):null;
+    h+=`<div class="lbl" style="margin:4px 2px 8px">Última medição · ${dd.toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'})}</div>
+    <div class="grid2" style="margin-top:0">
+      <div class="stat"><div class="lbl">Peso</div><div class="v num">${fx(last.peso)}<small style="font-size:14px"> kg</small></div><div class="u">${delta(last.peso,prev&&prev.peso,1,true)}&nbsp;</div></div>
+      <div class="stat"><div class="lbl">IMC</div><div class="v num" style="color:${ic?ic[2]:''}">${fx(r.imc)}</div><div class="u">${ic?ic[1]:'informe altura'}</div></div>
+      <div class="stat"><div class="lbl">% de gordura</div><div class="v num" style="color:${r.bf!=null?bfCat(base.sexo,r.bf)[1]:''}">${fx(r.bf)}<small style="font-size:14px">%</small></div><div class="u">${r.bf!=null?bfCat(base.sexo,r.bf)[0]:'precisa cintura e pescoço'+(base.sexo==='F'?' e quadril':'')} ${delta(r.bf,rp&&rp.bf,1,true)}</div></div>
+      <div class="stat"><div class="lbl">Massa magra</div><div class="v num">${fx(r.mm)}<small style="font-size:14px"> kg</small></div><div class="u">gordura ${fx(r.mg)} kg ${delta(r.mm,rp&&rp.mm,1,false)}</div></div>
+    </div>`;
+    if(r.imc!=null){ const pos=Math.max(0,Math.min(100,(r.imc-15)/(40-15)*100));
+      h+=`<div class="card" style="margin-top:12px"><div class="lbl">Escala de IMC (OMS)</div><div class="imcbar"><span style="background:#3ba7ff;flex:3.5"></span><span style="background:#7cc243;flex:6.5"></span><span style="background:#f5b800;flex:5"></span><span style="background:#ff8a1f;flex:5"></span><span style="background:#ff5a1f;flex:5"></span><i style="left:${pos}%"></i></div>
+        <div class="row" style="font-size:10px;color:var(--mut);margin-top:4px"><span>15</span><span>18,5</span><span>25</span><span>30</span><span>35</span><span>40</span></div>
+        <div style="font-size:12px;color:var(--mut);margin-top:8px">Faixa de peso saudável para sua altura: <b style="color:var(--txt)">${fx(r.pmin)} a ${fx(r.pmax)} kg</b>. O IMC não separa músculo de gordura: quem treina força pode ficar "acima" sendo magro, então veja também o % de gordura e a cintura.${+base.idade<18?' <b>Abaixo de 18 anos o IMC é avaliado por curvas de idade (OMS), não por esta escala.</b>':''}</div></div>`; }
+    const cl=base.sexo==='M'?[94,102]:[80,88], rcqL=base.sexo==='M'?.90:.85;
+    const risk=(ok,mid,txt)=>`<span class="rk ${ok?'ok':mid?'md':'hi'}">${txt}</span>`;
+    h+=`<div class="card"><div class="lbl" style="margin-bottom:6px">Risco cardiometabólico</div>
+      ${last.cint?`<div class="row ixr"><span>Cintura<small>${last.cint} cm · risco a partir de ${cl[0]} cm</small></span>${last.cint<cl[0]?risk(1,0,'Normal'):last.cint<cl[1]?risk(0,1,'Aumentado'):risk(0,0,'Muito aumentado')}</div>`:''}
+      ${r.rcq!=null?`<div class="row ixr"><span>Cintura ÷ quadril (RCQ)<small>${fx(r.rcq,2)} · limite ${String(rcqL).replace('.',',')}</small></span>${r.rcq<rcqL?risk(1,0,'Normal'):risk(0,0,'Aumentado')}</div>`:''}
+      ${r.rce!=null?`<div class="row ixr"><span>Cintura ÷ altura (RCE)<small>${fx(r.rce,2)} · ideal abaixo de 0,50</small></span>${r.rce<.5?risk(1,0,'Saudável'):r.rce<.6?risk(0,1,'Atenção'):risk(0,0,'Alto')}</div>`:''}
+      ${r.tmb!=null?`<div class="row ixr"><span>Metabolismo basal<small>calorias gastas em repouso (Mifflin-St Jeor)</small></span><b class="num">${Math.round(r.tmb)} kcal</b></div>`:''}
+      ${!last.cint?'<div style="font-size:12px;color:var(--mut)">Informe a cintura (na altura do umbigo) para ver o risco.</div>':''}</div>`;
+    const ser={peso:['Peso',m=>m.peso,v=>fx(v)+' kg','#7cc243'], bf:['% gordura',m=>idx(m,base).bf,v=>fx(v)+'%','#ff8a1f'], cint:['Cintura',m=>m.cint,v=>fx(v,0)+' cm','#3ba7ff'], mm:['Massa magra',m=>idx(m,base).mm,v=>fx(v)+' kg','#a78bfa'], braco:['Braço',m=>m.braco,v=>fx(v,1)+' cm','#f472b6']};
+    const S=ser[BD.chart]; const pts=B.ms.map(m=>({t:m.t, v:S[1](m)})).filter(p=>p.v!=null&&!isNaN(p.v));
+    h+=`<div class="card"><div class="lbl" style="margin-bottom:8px">Evolução</div><div class="chips">${Object.entries(ser).map(([k,s])=>`<button data-ch="${k}" class="${k===BD.chart?'on':''}">${s[0]}</button>`).join('')}</div>${lineChart(pts,S[2],S[3])}</div>`;
+    if(weight!==last.peso) h+=`<button class="btn sec block" id="bUse" style="margin-bottom:12px">Usar ${fx(last.peso)} kg nas calorias e na dieta</button>`;
+    h+=`<div class="card"><div class="lbl" style="margin-bottom:4px">Histórico</div>${B.ms.slice().reverse().map(m=>{ const d=new Date(m.t), x=idx(m,base); return `<button class="shi" data-m="${m.id}"><div><b>${d.toLocaleDateString('pt-BR',{day:'2-digit',month:'short',year:'2-digit'})} · ${fx(m.peso)} kg</b><span>${[x.bf!=null?fx(x.bf)+'% gordura':null, m.cint?'cintura '+m.cint+' cm':null, m.braco?'braço '+m.braco+' cm':null].filter(Boolean).join(' · ')||'só peso'}</span></div><em>editar</em></button>`; }).join('')}</div>
+    <div class="store" style="text-align:left;line-height:1.5;margin:4px 2px 16px">% de gordura estimado pela ${r.bfSrc} (erro de ±3–4 pontos); se tiver bioimpedância ou avaliação física, informe o valor medido. Referências: OMS (IMC, cintura, RCQ), ACE (% gordura), Ashwell (RCE). Meça sempre no mesmo horário, de preferência em jejum pela manhã.</div>`;
+  }
+  box.innerHTML=h;
+  $('#bBase').onclick=()=>openBodyBase(); $('#bNew').onclick=()=>openMeasure();
+  box.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{ BD.chart=b.dataset.ch; renderBody(); });
+  box.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>openMeasure(b.dataset.m));
+  if($('#bUse')) $('#bUse').onclick=()=>{ const kg=last.peso; weight=kg; ls.set('pace_weight',kg); renderWeight(); const P=ls.get('pace_diet'); if(P){ P.peso=kg; ls.set('pace_diet',P); } const pr=ls.get('pace_profile'); if(pr){ pr.peso=kg; ls.set('pace_profile',pr); } toast('Peso atualizado no app e na dieta'); renderBody(); };
+}
+function openBodyBase(){ const B=bodyData(), b=B.base;
+  openSheet(`<h2>Dados base</h2><div class="form"><label class="f">Sexo</label><div class="seg" id="bbS"><button data-v="M" class="${b.sexo==='M'?'on':''}">Masculino</button><button data-v="F" class="${b.sexo==='F'?'on':''}">Feminino</button></div></div>
+    <div class="two" style="margin-top:4px"><div><label class="f">Altura (cm)</label><input id="bbA" inputmode="numeric" value="${b.altura||''}"></div><div><label class="f">Idade</label><input id="bbI" inputmode="numeric" value="${b.idade||''}"></div></div>
+    <div class="actions"><button class="btn sec" id="bbC">Cancelar</button><button class="btn pri" id="bbOk">Salvar</button></div>`);
+  let sx=b.sexo; $('#sheet').querySelectorAll('#bbS button').forEach(x=>x.onclick=()=>{ sx=x.dataset.v; $('#sheet').querySelectorAll('#bbS button').forEach(y=>y.classList.toggle('on',y===x)); });
+  $('#bbC').onclick=closeSheet; $('#bbOk').onclick=()=>{ let a=parseInt($('#bbA').value), i=parseInt($('#bbI').value); if(a>0&&a<3) a=Math.round(a*100);
+    if(!(a>=120&&a<=230)){ $('#bbA').style.outline='2px solid var(--bad)'; return; } B.base={sexo:sx, altura:a, idade:(i>=10&&i<=100)?i:''}; saveBody(B); closeSheet(); renderBody(); }; }
+function openMeasure(id){
+  const B=bodyData(); const cur=id? B.ms.find(m=>m.id===id) : null; const last=B.ms[B.ms.length-1]||{};
+  const v=k=> cur? (cur[k]??'') : '' , ph=k=> last[k]? `antes ${String(last[k]).replace('.',',')}`:'';
+  const d=new Date(cur?cur.t:Date.now()); const iso=new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  const F=[['peso','Peso (kg) *'],['cint','Cintura (cm) — no umbigo'],['quad','Quadril (cm) — parte mais larga'],['pesc','Pescoço (cm) — abaixo do pomo'],['braco','Braço (cm) — contraído'],['coxa','Coxa (cm)'],['bf','% gordura (bioimpedância, opcional)']];
+  openSheet(`<h2>${cur?'Editar medição':'Nova medição'}</h2><label class="f">Data</label><input id="mD" type="date" value="${iso}">
+    <div class="two">${F.map(([k,l])=>`<div><label class="f">${l}</label><input data-f="${k}" inputmode="decimal" value="${String(v(k)).replace('.',',')}" placeholder="${ph(k)}"></div>`).join('')}</div>
+    <div class="store" style="text-align:left;margin:10px 0 0">Com cintura e pescoço (e quadril, para mulheres) o app calcula o % de gordura. Use fita métrica sem apertar a pele.</div>
+    <div class="actions">${cur?'<button class="btn danger" id="mDel">Excluir</button>':'<button class="btn sec" id="mC">Cancelar</button>'}<button class="btn pri" id="mOk">Salvar</button></div>`);
+  if($('#mC')) $('#mC').onclick=closeSheet;
+  if($('#mDel')) $('#mDel').onclick=()=>{ const b=$('#mDel'); b.textContent='Confirmar exclusão'; b.onclick=()=>{ B.ms=B.ms.filter(m=>m.id!==id); saveBody(B); closeSheet(); renderBody(); }; };
+  $('#mOk').onclick=()=>{ const m={id: cur?cur.id:'m'+Date.now().toString(36), t: new Date($('#mD').value+'T08:00').getTime()||Date.now()}; let ok=true;
+    $('#sheet').querySelectorAll('[data-f]').forEach(i=>{ const x=parseKm(i.value); if(isFinite(x)&&x>0) m[i.dataset.f]=Math.round(x*10)/10; });
+    if(!(m.peso>=25&&m.peso<=300)){ $('#sheet').querySelector('[data-f=peso]').style.outline='2px solid var(--bad)'; return; }
+    if(!B.base.altura){ toast('Informe sua altura em Dados base para ver os índices'); }
+    B.ms=B.ms.filter(x=>x.id!==m.id).concat([m]); saveBody(B); closeSheet(); renderBody(); toast('Medição salva'); };
+}
+
 // ---------- nav ----------
-function go(v){ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v)); document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v)); if(v==='act') renderActs(); else if(v==='wk') setMode(G.mode); else if(v==='set') renderSettings(); else if(v==='diet') renderDiet(); else drawLive(); }
+function go(v){ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v)); document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v)); if(v==='act') setActTab(ACT.tab); else if(v==='body') renderBody(); else if(v==='wk') setMode(G.mode); else if(v==='set') renderSettings(); else if(v==='diet') renderDiet(); else drawLive(); }
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
 $('#addManual').onclick=openManual;
+$('#setBtn').onclick=()=>go('set');
 $('#wPrev').onclick=()=>{ viewWeek++; selDay=null; renderActs(); };
 $('#wNext').onclick=()=>{ if(viewWeek>0){ viewWeek--; selDay=null; renderActs(); } };
 $('#clearDay').onclick=()=>{ selDay=null; renderActs(); };
