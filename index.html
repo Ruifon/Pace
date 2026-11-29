@@ -91,6 +91,14 @@ main{flex:1;overflow:auto;padding:0 16px calc(92px + var(--safe-b))}
 .ctypes button{padding:9px 4px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--mut);font:600 11px Inter,sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;line-height:1.2}
 .ctypes button span{font-size:20px}
 .ctypes button.on{border-color:var(--acc2);color:var(--txt);background:color-mix(in srgb,var(--acc2) 12%,transparent)}
+.focus{border-top:1px solid var(--line);padding:10px 0}
+.focus:first-of-type{border-top:0;padding-top:2px}
+.focus summary{cursor:pointer;font-size:15px;list-style:none}
+.focus summary::after{content:' ▾';color:var(--mut)}
+.focus p{font-size:13px;color:var(--mut);line-height:1.5;margin:8px 0}
+.focus ul{margin:0;padding-left:18px;font-size:13px;line-height:1.5}
+.focus li{margin:4px 0}
+.focus .doc{color:var(--hot);font-size:12px}
 .shopcard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:var(--txt);cursor:pointer;border-color:color-mix(in srgb,var(--acc2) 40%,var(--line))}
 .shopcard b{display:block;font-size:15px}
 .shopcard span{display:block;font-size:12px;color:var(--mut);margin-top:3px}
@@ -1476,6 +1484,9 @@ const FOOD = {
   castanha:['Castanha-do-pará',['FAT'],643,14.5,15.1,63.5,7.9,['oleag'],4,'unid.',4,24],
   pastaAm:['Pasta de amendoim',['FAT'],588,25,20,50,6,['amend'],15,'col. sopa',8,35],
   amendoim:['Amendoim torrado',['FAT'],606,22.5,18.7,54,8,['amend'],0,'',10,35],
+  sardinha:['Sardinha assada',['PL'],164,32.2,0,3,0,['peixe','animal'],0,'',60,220],
+  figado:['Fígado bovino grelhado',['PL'],225,29.9,4.2,9,0,['carne','animal'],0,'',60,150],
+  ameixa:['Ameixa seca',['FR'],240,2.2,64,0.4,7.1,[],40,'porção (5 unid.)',0,0],
   chia:['Semente de chia',['FAT'],486,16.5,42,30.7,34,[],10,'col. sopa',5,25],
   leite:['Leite desnatado',['DAIRY'],35,3.4,4.9,0.1,0,['lactose','leite','animal'],200,'copo',0,0],
   leiteZL:['Leite desnatado zero lactose',['DAIRY'],35,3.4,4.9,0.1,0,['leite','animal'],200,'copo',0,0],
@@ -1483,12 +1494,12 @@ const FOOD = {
   bebAm:['Bebida de amêndoas',['DAIRY'],24,0.5,3,1.1,0.3,['oleag'],200,'copo',0,0],
 };
 const GPREF = {
-  PL:['frango','patinho','ovo','tilapia','lombo','atum','tofu','soja','grao','lentilha'],
+  PL:['frango','patinho','ovo','tilapia','lombo','atum','tofu','soja','grao','lentilha','sardinha','figado'],
   PB:['ovo','queijo','iogurte','cottage','whey','iogurteZL','wheyIso','tofu','pea'],
   CB:['paoFr','tapioca','cuscuz','paoInt','aveia','batataDoce','paoSG'],
   CL:['arroz','batataDoce','arrozInt','mandioca','macarrao','batata','macArroz','cuscuz'],
   LEG:['feijao','feijaoPr','lentilha','grao'],
-  FR:['banana','maca','mamao','laranja','morango','melancia'],
+  FR:['banana','maca','mamao','laranja','morango','melancia','ameixa'],
   VEG:['salada','legumes'], FAT:['azeite','castanha','abacate','pastaAm','amendoim','chia'], DAIRY:['leite','leiteZL','bebSoja','bebAm'],
 };
 const RESTR = {lactose:['Sem lactose',['lactose']], gluten:['Sem glúten',['gluten']], vegetariano:['Vegetariano',['carne','peixe']], vegano:['Vegano',['animal']],
@@ -1507,6 +1518,55 @@ const WD = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 const DOBJ = {perder:'Perder gordura', manter:'Manter peso', ganhar:'Ganhar massa'};
 const DWORK = {sentado:'Sentado (escritório)', pe:'Em pé / anda bastante', pesado:'Trabalho braçal'};
 
+// ---------- focos de saúde (diretrizes: SBC Dislipidemias 2017, SBC Hipertensão 2020 e DASH, ADA Standards of Care, OMS, SBD, ACR gota) ----------
+const FOCUS = {
+  colesterol:{n:'Colesterol alto', ic:'🫀', fav:['aveia','feijao','feijaoPr','lentilha','grao','azeite','abacate','castanha','chia','sardinha','tilapia','atum','maca','laranja','arrozInt','legumes'], lim:['patinho','lombo','queijo','figado'],
+    why:'Menos gordura saturada, mais fibra solúvel (aveia, feijões, maçã) e gorduras boas (azeite, castanhas, peixes) ajudam a baixar o LDL.',
+    tips:['Aveia todos os dias: 3 col. de sopa dão cerca de 3 g de beta-glucana, a dose que reduz o LDL.','Peixe 2× por semana (sardinha, tilápia, atum).','Evite frituras, embutidos, manteiga e biscoitos recheados.'],
+    doc:'Refaça o exame em 3 meses. LDL muito alto ou histórico familiar de infarto precoce pede avaliação médica, às vezes com remédio.'},
+  coracao:{n:'Pressão alta / coração', ic:'❤️', fav:['banana','laranja','mamao','melancia','feijao','lentilha','batataDoce','legumes','leite','iogurte','castanha','sardinha','tilapia','aveia'], lim:['queijo','atum','lombo'],
+    why:'Padrão DASH: frutas, verduras, laticínios magros e feijões (potássio, magnésio, cálcio) com pouco sal reduzem a pressão.',
+    tips:['Sal: no máximo 5 g por dia (1 colher de chá rasa, incluindo o da comida).','Troque o sal por alho, cebola, limão e ervas; evite caldo em cubo, embutidos, salgadinhos e enlatados.','Álcool no máximo 1 dose por dia; caminhada de 30 min na maioria dos dias.'],
+    doc:'Pressão a partir de 14/9 em várias medidas, ou dor no peito ou falta de ar, exige avaliação médica.'},
+  ferritina:{n:'Ferritina baixa / anemia', ic:'🩸', fav:['patinho','figado','feijao','feijaoPr','lentilha','grao','ovo','laranja','morango','mamao'], lim:[],
+    why:'O ferro da carne (heme) é mais bem absorvido; o dos feijões melhora com vitamina C na mesma refeição.',
+    tips:['Coma uma fruta cítrica (laranja, acerola) junto ou logo após o almoço e o jantar.','Café, chá preto/mate e leite atrapalham a absorção: deixe-os pelo menos 1 h longe das refeições com ferro.','Fígado 1× por semana é uma das maiores fontes de ferro.'],
+    doc:'Suplemento de ferro só com orientação médica. Ferritina ALTA é outra situação (inflamação ou excesso de ferro) e precisa de investigação, não desta dieta.'},
+  glicemia:{n:'Glicemia / pré-diabetes', ic:'🩺', fav:['arrozInt','aveia','paoInt','feijao','feijaoPr','lentilha','grao','maca','laranja','morango','chia','castanha','abacate','ovo','cottage','legumes'], lim:['tapioca','paoFr','melancia','macarrao','mandioca','arroz'],
+    why:'Carboidratos integrais e com fibra, junto de proteína em todas as refeições, evitam picos de glicose.',
+    tips:['Monte o prato: metade salada e legumes, ¼ proteína, ¼ carboidrato integral.','Evite refrigerante, suco (mesmo natural), doces e açúcar no café.','Caminhar 10–15 min depois das refeições ajuda a baixar a glicose.'],
+    doc:'Glicemia de jejum de 126 ou mais, ou hemoglobina glicada de 6,5% ou mais, indica diabetes. Se usa insulina ou remédio, ajuste a dieta com seu médico.'},
+  pele:{n:'Pele (acne e oleosidade)', ic:'✨', fav:['sardinha','tilapia','castanha','chia','abacate','laranja','morango','mamao','arrozInt','aveia','batataDoce','legumes','feijao'], lim:['leite','leiteZL','whey','iogurte','iogurteZL','tapioca','paoFr','melancia'],
+    why:'Dieta de baixo índice glicêmico reduziu a acne em estudos; leite desnatado e whey concentrado têm associação com acne; ômega-3, zinco e vitamina C ajudam a pele.',
+    tips:['Corte açúcar, doces e farinha branca por 8–12 semanas para avaliar o efeito.','Se usar whey, prefira o isolado ou proteína vegetal.','Beba água ao longo do dia e use protetor solar todos os dias.'],
+    doc:'Acne com nódulos ou cicatrizes, ou que não melhora em 3 meses, deve ser tratada com dermatologista.'},
+  intestino:{n:'Intestino preso', ic:'🌿', fav:['aveia','chia','mamao','ameixa','feijao','feijaoPr','lentilha','grao','paoInt','arrozInt','legumes','abacate','iogurte'], lim:['paoFr','tapioca','macarrao'],
+    why:'Fibras (meta de 30 g ou mais por dia) com bastante água aumentam o volume e a regularidade das fezes.',
+    tips:['Aumente a fibra aos poucos, em 1–2 semanas, para evitar gases.','Água: pelo menos a meta do app (mais em dias quentes e de treino).','Mamão, ameixa e chia hidratada pela manhã ajudam muito.'],
+    doc:'Sangue nas fezes, perda de peso sem motivo ou mudança recente do hábito intestinal depois dos 45 anos exigem avaliação médica.'},
+  figado:{n:'Gordura no fígado', ic:'🫁', fav:['tilapia','sardinha','frango','ovo','feijao','lentilha','arrozInt','aveia','azeite','castanha','abacate','legumes','maca','morango'], lim:['paoFr','tapioca','melancia','macarrao','lombo','patinho'],
+    why:'Perder 7–10% do peso, cortar açúcar e álcool e seguir o padrão mediterrâneo reduzem a gordura no fígado.',
+    tips:['Zero refrigerante e suco; açúcar e frutose em excesso viram gordura no fígado.','Evite álcool por completo enquanto houver esteatose.','Se estiver acima do peso, escolha o objetivo "Perder gordura".'],
+    doc:'Acompanhe as enzimas do fígado (TGO, TGP, GGT) com o médico; esteatose com fibrose precisa de seguimento.'},
+  gota:{n:'Ácido úrico / gota', ic:'🦶', fav:['leite','iogurte','cottage','ovo','frango','tofu','arroz','batata','legumes','maca','morango','laranja'], lim:['patinho','lombo','figado','sardinha','atum'],
+    why:'Carnes vermelhas, vísceras, frutos do mar, cerveja e bebidas açucaradas elevam o ácido úrico; laticínios magros e água ajudam a eliminá-lo.',
+    tips:['Beba 2–3 L de água por dia.','Evite cerveja e destilados, refrigerante e suco adoçado.','Carne vermelha no máximo 2× por semana, em porções pequenas.'],
+    doc:'Crise de gota (articulação vermelha, inchada e muito dolorida) ou ácido úrico acima de 9 precisa de tratamento médico.'},
+  ossos:{n:'Ossos (cálcio)', ic:'🦴', fav:['leite','iogurte','queijo','cottage','sardinha','tofu','legumes','chia','laranja'], lim:[],
+    why:'Cálcio (1.000–1.200 mg por dia), vitamina D, proteína adequada e treino de força mantêm a densidade óssea.',
+    tips:['3 porções de laticínios por dia (ou bebida vegetal enriquecida com cálcio).','Sol de 15 min nos braços e pernas, fora do horário de pico.','Musculação e impacto (corrida, saltos) estimulam o osso.'],
+    doc:'Mulheres após a menopausa e quem tem fraturas por queda leve devem fazer densitometria.'},
+  gastrite:{n:'Gastrite / refluxo', ic:'🔥', fav:['banana','mamao','maca','legumes','batata','arroz','frango','tilapia','iogurte','aveia'], lim:['laranja','amendoim','pastaAm','lombo','abacate'],
+    why:'Refeições menores e frequentes, menos gordura e menos alimentos irritantes diminuem os sintomas.',
+    tips:['Prefira 5–6 refeições menores e jante 3 h antes de deitar.','Evite café, álcool, refrigerante, frituras, pimenta e excesso de molho de tomate.','Eleve a cabeceira da cama se tiver refluxo à noite.'],
+    doc:'Dor forte, vômito com sangue, fezes pretas ou dificuldade para engolir exigem atendimento médico.'},
+  cabelo:{n:'Cabelo e unhas', ic:'💇', fav:['ovo','patinho','feijao','lentilha','castanha','frango','tilapia','cottage','iogurte','laranja'], lim:[],
+    why:'Queda e fraqueza costumam vir de pouca proteína, ferro, zinco ou calorias muito baixas.',
+    tips:['Não faça dietas muito restritivas: déficit grande causa queda de cabelo.','1 a 2 castanhas-do-pará por dia já cobrem o selênio.','Biotina só ajuda quem tem deficiência, que é rara.'],
+    doc:'Queda intensa por mais de 3 meses: investigue ferritina, tireoide e vitamina D com o médico.'},
+};
+const GATE = {figado:['ferritina'], ameixa:['intestino'], sardinha:['colesterol','coracao','pele','ossos','figado']};
+let DFOC = [];
 function dTargets(P){
   const kg=+P.peso, cm=+P.altura, age=+P.idade, m=cm/100;
   const imc=kg/(m*m), tmb=10*kg+6.25*cm-5*age+(P.sexo==='M'?5:-161);
@@ -1516,18 +1576,27 @@ function dTargets(P){
   let kcal=tdee*(minor?1:({perder:.8,manter:1,ganhar:1.1}[P.obj]));
   const floor=Math.max(tmb, P.sexo==='F'?1200:1500); if(kcal<floor) kcal=floor;
   const ref = imc>30 ? 27*m*m : kg;
-  const prot = Math.round(ref*({perder:2.0,manter:1.6,ganhar:1.8}[P.obj]) * ((P.restr||[]).includes('vegano')?1.1:1));
-  let fat = Math.round(Math.min(Math.max(ref*0.9, kcal*.2/9), kcal*.35/9));
-  let carb = Math.round((kcal-prot*4-fat*9)/4); if(carb<100) carb=100;
+  const F=P.saude||[];
+  let pk=({perder:2.0,manter:1.6,ganhar:1.8}[P.obj]); if(F.includes('cabelo')) pk=Math.max(pk,1.8); if(F.includes('gota')) pk=Math.min(pk,1.6);
+  const prot = Math.round(ref*pk * ((P.restr||[]).includes('vegano')?1.1:1));
+  const fatMax = (F.includes('colesterol')||F.includes('coracao')) && !(F.includes('glicemia')||F.includes('figado')) ? .30 : .35;
+  let fat = Math.round(Math.min(Math.max(ref*0.9, kcal*.2/9), kcal*fatMax/9));
+  let carb = Math.round((kcal-prot*4-fat*9)/4);
+  if((F.includes('glicemia')||F.includes('figado')) && carb*4>kcal*.45){ carb=Math.round(kcal*.45/4); fat=Math.round(Math.min((kcal-prot*4-carb*4)/9, kcal*.40/9)); }
+  if(carb<100) carb=100;
   kcal = prot*4+carb*4+fat*9;
-  return {imc, tmb:Math.round(tmb), tdee:Math.round(tdee), kcal:Math.round(kcal), prot, fat, carb, fib:Math.round(kcal/1000*14), agua:Math.round(kg*35/100)/10, minor, af};
+  return {imc, tmb:Math.round(tmb), tdee:Math.round(tdee), kcal:Math.round(kcal), prot, fat, carb, fib:Math.max(Math.round(kcal/1000*14), (F.some(x=>['colesterol','glicemia','intestino','coracao','figado'].includes(x))?30:0)), agua:Math.round(kg*35/100)/10, minor, af};
 }
 function dCarbFactor(P, wd){ const t=P.treino||[]; if(!t.length||t.length===7) return 1; const nT=t.length, nR=7-nT; const tr=1.12, rs=Math.max(.75,(7-tr*nT)/nR); return t.includes(wd)?tr:rs; }
 function allowed(id, restr){ const bad=new Set((restr||[]).flatMap(r=>RESTR[r]?RESTR[r][1]:[])); return !FOOD[id][7].some(t=>bad.has(t)); }
 // substitutos só entram no cardápio automático quando o alimento comum é proibido pelas restrições (na troca manual aparecem todos)
 const SUBST = {iogurteZL:'iogurte', leiteZL:'leite', wheyIso:'whey', pea:'whey', paoSG:'paoInt', macArroz:'macarrao', bebSoja:'leite', bebAm:'leite', tofu:'ovo', soja:'frango'};
 function slotOpts(s, restr, all){ const base=s.pref||GPREF[s.g]; const extra=GPREF[s.g].filter(x=>!base.includes(x));
-  return base.concat(extra).filter(x=>FOOD[x][1].includes(s.g) && allowed(x,restr) && (all || !SUBST[x] || !allowed(SUBST[x],restr)) && (all || s.g!=='PL' || !['grao','lentilha'].includes(x) || !allowed('frango',restr))); }
+  const limS=new Set(DFOC.flatMap(f=>FOCUS[f]?FOCUS[f].lim:[]));
+  let L=base.concat(extra).filter(x=>FOOD[x][1].includes(s.g) && allowed(x,restr) && (all || !SUBST[x] || !allowed(SUBST[x],restr) || limS.has(SUBST[x])) && (all || s.g!=='PL' || !['grao','lentilha'].includes(x) || !allowed('frango',restr)) && (all || !GATE[x] || GATE[x].some(f=>DFOC.includes(f))));
+  if(!all && DFOC.length){ const fav=new Set(DFOC.flatMap(f=>FOCUS[f]?FOCUS[f].fav:[])), lim=new Set(DFOC.flatMap(f=>FOCUS[f]?FOCUS[f].lim:[]));
+    const L2=L.filter(x=>!lim.has(x)); if(L2.length) L=L2; L=L.filter(x=>fav.has(x)).concat(L.filter(x=>!fav.has(x))); }
+  return L; }
 // rodízio mensal: a cada mês o cardápio desliza a janela de opções (proteínas, carboidratos do café/lanche, frutas, gorduras)
 let DMO = 0;
 const ymOf = d => d.getFullYear()*12 + d.getMonth();
@@ -1542,6 +1611,7 @@ function pickFor(s, wd, mi, si, restr, avoid){
 function rnd(id,g){ const f=FOOD[id]; if(f[8] && (f[8]>=25)){ const step=['ovo','paoFr','banana','maca','laranja'].includes(id)?1:.5; const u=Math.max(step,Math.round(g/f[8]/step)*step); return u*f[8]; } return g<50? Math.round(g/5)*5 : Math.round(g/10)*10; }
 function mac(id,g){ const f=FOOD[id]; return {k:f[2]*g/100, p:f[3]*g/100, c:f[4]*g/100, f:f[5]*g/100, fi:f[6]*g/100}; }
 function solveMeal(P, T, wd, mkey, frac, mi, sw){
+  DFOC=P.saude||[];
   const restr=P.restr||[], cf=dCarbFactor(P,wd);
   const tP=T.prot*frac, tC=T.carb*cf*frac, tF=T.fat*frac;
   const slots=MEALS[mkey][2]; const used=[]; const rows=[];
@@ -1588,10 +1658,12 @@ function renderDiet(){
   let tot={k:0,p:0,c:0,f:0,fi:0}; day.forEach(m=>m.rows.forEach(r=>{ const x=mac(r.id,r.g); tot.k+=x.k; tot.p+=x.p; tot.c+=x.c; tot.f+=x.f; tot.fi+=x.fi; }));
   const train=(P.treino||[]).includes(D.wd), cf=dCarbFactor(P,D.wd), tK=Math.round(T.prot*4+T.carb*cf*4+T.fat*9);
   const pct=v=>Math.round(v/T.kcal*100);
-  let h=`<div class="card"><div class="row"><div><div class="lbl">Sua dieta</div><div style="font-size:13px;color:var(--mut);margin-top:4px">${DOBJ[P.obj]} · ${P.ref} refeições${(P.restr||[]).length?' · '+P.restr.map(r=>RESTR[r][0]).join(', '):''}</div></div><button class="linkbtn" id="dEdit">Refazer</button></div>
+  let h=`<div class="card"><div class="row"><div><div class="lbl">Sua dieta</div><div style="font-size:13px;color:var(--mut);margin-top:4px">${DOBJ[P.obj]} · ${P.ref} refeições${(P.saude||[]).length?' · '+P.saude.map(k=>FOCUS[k].ic+' '+FOCUS[k].n).join(', '):''}${(P.restr||[]).length?' · '+P.restr.map(r=>RESTR[r][0]).join(', '):''}</div></div><button class="linkbtn" id="dEdit">Refazer</button></div>
     <div class="kv"><div><b>${T.kcal}</b><span>kcal/dia (média)</span></div><div><b>${T.prot} g</b><span>proteína · ${pct(T.prot*4)}%</span></div><div><b>${T.carb} g</b><span>carboidrato · ${pct(T.carb*4)}%</span></div>
     <div><b>${T.fat} g</b><span>gordura · ${pct(T.fat*9)}%</span></div><div><b>${T.fib} g</b><span>fibras</span></div><div><b>${String(T.agua).replace('.',',')} L</b><span>água</span></div></div>
     <div style="font-size:12px;color:var(--mut);margin-top:8px;line-height:1.45">Gasto estimado ${T.tdee} kcal/dia (metabolismo basal ${T.tmb}). ${T.minor?'<b>Menor de 18 anos: a dieta fica em manutenção, sem déficit nem superávit. Procure um nutricionista.</b> ':''}Proteína ${({perder:'2,0',manter:'1,6',ganhar:'1,8'})[P.obj]} g/kg, gordura 20–35% e o restante em carboidrato (diretrizes ISSN/ACSM, alimentos da Tabela TACO).</div></div>
+    ${(P.saude||[]).length?`<div class="card"><div class="lbl" style="margin-bottom:8px">Foco de saúde</div>${P.saude.map(k=>{ const f=FOCUS[k]; return `<details class="focus"><summary>${f.ic} <b>${f.n}</b></summary><p>${f.why}</p><ul>${f.tips.map(t=>`<li>${t}</li>`).join('')}</ul><p class="doc">⚠️ ${f.doc}</p></details>`; }).join('')}
+      <div style="font-size:11px;color:var(--mut);margin-top:10px;line-height:1.45">Baseado em diretrizes: SBC (dislipidemias e hipertensão), DASH, ADA/SBD (diabetes), OMS. Orientação geral, que não substitui consulta. Leve seus exames ao médico ou nutricionista.</div></div>`:''}
     <button class="card shopcard" id="dShop"><span style="font-size:26px">🛒</span><div><b>Lista de compras</b><span>${(()=>{ const L=ls.get('pace_shop'); if(!L) return 'Gere a lista semanal ou mensal do seu cardápio'; const n=L.items.length+L.extra.length, k=Object.keys(L.checked).length; return `Lista ${L.days>=28?'mensal':'semanal'} · ${k} de ${n} itens marcados`; })()}</span></div><em>›</em></button>
     <div class="card"><div class="lbl" style="margin-bottom:10px">Cardápio de ${new Date().toLocaleDateString('pt-BR',{month:'long'})} · muda todo mês</div><div class="wdays">${WD.map((w,i)=>`<button data-wd="${i}" class="${i===D.wd?'on':''} ${(P.treino||[]).includes(i)?'tr':''}">${w}${i===new Date().getDay()?'<i>hoje</i>':''}</button>`).join('')}</div>
     <div class="row" style="margin-top:12px"><div style="font-size:13px">${train?'🏋️ <b>Dia de treino</b> — mais carboidrato':'😴 <b>Dia de descanso</b>'+((P.treino||[]).length?' — menos carboidrato':'')}</div><div class="num" style="font-size:20px">${Math.round(tot.k)} <span style="font-size:12px;color:var(--mut)">/ ${tK} kcal</span></div></div>
@@ -1632,7 +1704,7 @@ function openFoodSwap(P,T,mk,si){
 }
 function renderDietForm(prev){
   const pr=ls.get('pace_profile')||{};
-  const P=Object.assign({sexo:pr.sexo||'M', idade:pr.idade||'', peso:pr.peso||weight||'', altura:pr.altura||'', obj:({definicao:'perder',massa:'ganhar',forca:'ganhar'})[pr.obj]||'manter', trab:'sentado', treino:[1,2,3,4,5], ref:'5', restr:[]}, prev||{});
+  const P=Object.assign({sexo:pr.sexo||'M', idade:pr.idade||'', peso:pr.peso||weight||'', altura:pr.altura||'', obj:({definicao:'perder',massa:'ganhar',forca:'ganhar'})[pr.obj]||'manter', trab:'sentado', treino:[1,2,3,4,5], ref:'5', restr:[], saude:[]}, prev||{}); if(!P.saude) P.saude=[];
   P.ref=String(P.ref);
   const seg=(k,opts)=>`<div class="seg" data-k="${k}">${Object.entries(opts).map(([v,t])=>`<button data-v="${v}" class="${String(P[k])===v?'on':''}">${t}</button>`).join('')}</div>`;
   $('#dietBox').innerHTML=`<div class="card form">
@@ -1646,6 +1718,8 @@ function renderDietForm(prev){
     <label class="f">Dias em que você treina</label><div class="seg multi" data-m="treino">${WD.map((w,i)=>`<button data-v="${i}" class="${P.treino.includes(i)?'on':''}">${w}</button>`).join('')}</div>
     <label class="f">Rotina no trabalho/estudo</label>${seg('trab',DWORK)}
     <label class="f">Refeições por dia</label>${seg('ref',{4:'4',5:'5',6:'6'})}
+    <label class="f">Foco de saúde <span style="font-weight:400">(opcional)</span></label><div class="seg multi" data-m="saude">${Object.entries(FOCUS).map(([k,f])=>`<button data-v="${k}" class="${P.saude.includes(k)?'on':''}">${f.ic} ${f.n}</button>`).join('')}</div>
+    <div class="store" style="text-align:left;margin:8px 0 0">O cardápio passa a priorizar alimentos que ajudam e a evitar os que atrapalham, com dicas para cada foco. Não substitui tratamento: doença renal, gestação, diabetes com insulina, ferritina alta e outras condições exigem nutricionista e médico.</div>
     <label class="f">Restrições alimentares</label><div class="seg multi" data-m="restr">${Object.entries(RESTR).map(([k,[t]])=>`<button data-v="${k}" class="${P.restr.includes(k)?'on':''}">${t}</button>`).join('')}</div>
     <div class="store" style="text-align:left;margin:8px 0 0">Alimentos com a restrição marcada são trocados automaticamente por um equivalente (ex.: leite → zero lactose, pão → tapioca/pão sem glúten).</div>
     <div class="store" id="dErr" style="color:var(--bad);text-align:left;margin:10px 0 0"></div>
@@ -1685,6 +1759,7 @@ const BUY = {
   morango:['Morango',1,'horti','g',[250,'bandeja']], melancia:['Melancia',1,'horti','g'],
   salada:['Folhas (alface, rúcula) e tomate',.85,'horti','g'], legumes:['Legumes (brócolis, cenoura, abobrinha)',.9,'horti','g'],
   azeite:['Azeite de oliva',.92,'merc','ml',[500,'garrafa']], abacate:['Abacate',.7,'horti','g'], castanha:['Castanha-do-pará',1,'merc','g',[100,'pacote']],
+  sardinha:['Sardinha (fresca ou em lata)',.8,'acougue','g'], figado:['Fígado bovino (cru)',.7,'acougue','g'], ameixa:['Ameixa seca',1,'merc','g',[200,'pacote']],
   pastaAm:['Pasta de amendoim',1,'merc','g',[500,'pote']], amendoim:['Amendoim torrado',1,'merc','g',[500,'pacote']], chia:['Semente de chia',1,'merc','g',[200,'pacote']],
   leite:['Leite desnatado',1,'lat','ml',[1000,'caixa 1 L']], leiteZL:['Leite desnatado zero lactose',1,'lat','ml',[1000,'caixa 1 L']],
   bebSoja:['Bebida de soja',1,'lat','ml',[1000,'caixa 1 L']], bebAm:['Bebida de amêndoas',1,'lat','ml',[1000,'caixa 1 L']],
