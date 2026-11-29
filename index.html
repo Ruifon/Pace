@@ -1806,15 +1806,23 @@ function renderShop(){
     <div class="actions" style="margin-top:12px"><button class="btn sec" id="shCopy">Copiar lista</button><button class="btn sec" id="shNew">Nova lista</button></div></div>`;
   SECS.forEach(([sk,sn])=>{
     const its=all.filter(x=>x.sec===sk); if(!its.length && sk!=='extra') return;
-    its.sort((a,b)=>(!!L.checked[a.k])-(!!L.checked[b.k]) || a.name.localeCompare(b.name));
+    its.sort((a,b)=>sk==='extra'?0:a.name.localeCompare(b.name));
     h+=`<div class="card"><div class="lbl" style="margin-bottom:4px">${sn}</div>${its.map(x=>`<button class="shi ${L.checked[x.k]?'ok':''}" data-k="${x.k}"><span class="cb">${L.checked[x.k]?'✓':''}</span><div><b></b><span>${x.qty}</span></div>${sk==='extra'?`<em data-del="${x.k}">✕</em>`:''}</button>`).join('')}
       ${sk==='extra'?`<div class="row" style="margin-top:10px;gap:8px"><input id="shAdd" placeholder="Adicionar item (ex.: café, sal, temperos)"><button class="btn pri" id="shAddB" style="padding:12px 14px">+</button></div>`:''}</div>`;
   });
-  h+=`<div class="store" style="text-align:left;line-height:1.5;margin:4px 2px 16px">Quantidades aproximadas, já convertidas de cozido para cru. Para o mês, a lista acompanha o cardápio de cada semana, inclusive a troca de cardápio na virada do mês.</div>`;
+  h+=`<div class="store" style="text-align:left;line-height:1.5;margin:4px 2px 16px">Toque para marcar: o item fica no lugar e a tela segue para o próximo que falta. Quantidades aproximadas, já convertidas de cozido para cru. Para o mês, a lista acompanha o cardápio de cada semana, inclusive a troca de cardápio na virada do mês.</div>`;
   box.innerHTML=h;
   box.querySelectorAll('.shi').forEach((b,i)=>{ const x=all.find(y=>y.k===b.dataset.k); b.querySelector('b').textContent=x.name;
     b.onclick=(ev)=>{ if(ev.target.dataset.del!=null){ const i=+ev.target.dataset.del.slice(1); L.extra.splice(i,1); const ch={}; Object.keys(L.checked).forEach(k=>{ if(!k.startsWith('x')) ch[k]=L.checked[k]; }); L.checked=ch; ls.set('pace_shop',L); renderShop(); return; }
-      if(L.checked[x.k]) delete L.checked[x.k]; else { L.checked[x.k]=true; buzz(15); } ls.set('pace_shop',L); renderShop(); }; });
+      const marking=!L.checked[x.k];
+      if(marking){ L.checked[x.k]=true; buzz(15); } else delete L.checked[x.k];
+      ls.set('pace_shop',L); renderShop();
+      if(marking){ // rola até o próximo item que ainda falta
+        const btns=[...document.querySelectorAll('#dietBox .shi')]; const i=btns.findIndex(e=>e.dataset.k===x.k);
+        const nxt=btns.slice(i+1).find(e=>!e.classList.contains('ok')) || btns.find(e=>!e.classList.contains('ok'));
+        if(nxt) requestAnimationFrame(()=>{ try{ nxt.scrollIntoView({behavior:'smooth', block:'center'}); }catch(e){} });
+        else toast('Tudo no carrinho! 🎉');
+      } }; });
   $('#shBack').onclick=()=>{ D.view=null; renderDiet(); };
   $('#shNew').onclick=()=>{ D.newShop=true; renderShop(); };
   if($('#shClear')) $('#shClear').onclick=()=>{ L.checked={}; ls.set('pace_shop',L); renderShop(); };
