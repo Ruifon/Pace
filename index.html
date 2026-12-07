@@ -1644,7 +1644,7 @@ const FOCUS = {
     doc:'Queda intensa por mais de 3 meses: investigue ferritina, tireoide e vitamina D com o médico.'},
 };
 const GATE = {figado:['ferritina'], ameixa:['intestino'], sardinha:['colesterol','coracao','pele','ossos','figado']};
-let DFOC = [], DBAR = false;
+let DFOC = [], DBAR = false, DSIMP = false;
 function dTargets(P){
   const kg=+P.peso, cm=+P.altura, age=+P.idade, m=cm/100;
   const imc=kg/(m*m), tmb=10*kg+6.25*cm-5*age+(P.sexo==='M'?5:-161);
@@ -1685,13 +1685,14 @@ function pickFor(s, wd, mi, si, restr, avoid){
   let L=slotOpts(s,restr).filter(x=>!(avoid||[]).includes(x)); if(!L.length) return null;
   if(s.st!=='staple' && DMO){ const r=(DMO*2)%L.length; L=L.slice(r).concat(L.slice(0,r)); }
   const n=Math.min(L.length, s.st==='staple'||DBAR?3:4);
-  const idx = s.st==='staple' ? [0,0,1,0,0,2,0][wd] % n : (wd + mi*2 + si) % n;
+  // dieta simples: o mesmo item todos os dias (só a quantidade muda entre dia de treino e descanso)
+  const idx = DSIMP ? 0 : s.st==='staple' ? [0,0,1,0,0,2,0][wd] % n : (wd + mi*2 + si) % n;
   return L[idx];
 }
 function rnd(id,g){ const f=FOOD[id]; if(f[8] && (f[8]>=25)){ const step=['ovo','paoFr','banana','maca','laranja'].includes(id)?1:.5; const u=Math.max(step,Math.round(g/f[8]/step)*step); return u*f[8]; } return g<50? Math.round(g/5)*5 : Math.round(g/10)*10; }
 function mac(id,g){ const f=FOOD[id]; return {k:f[2]*g/100, p:f[3]*g/100, c:f[4]*g/100, f:f[5]*g/100, fi:f[6]*g/100}; }
 function solveMeal(P, T, wd, mkey, frac, mi, sw){
-  DFOC=P.saude||[]; DBAR=!!P.barato;
+  DFOC=P.saude||[]; DBAR=!!P.barato; DSIMP=!!P.simples;
   const restr=P.restr||[], cf=dCarbFactor(P,wd);
   const tP=T.prot*frac, tC=T.carb*cf*frac, tF=T.fat*frac;
   const slots=MEALS[mkey][2]; const used=[]; const rows=[];
@@ -1750,6 +1751,8 @@ function renderDiet(){
     <div class="mbar"><span style="width:${Math.min(100,tot.p*4/tK*100)}%;background:var(--acc2)"></span><span style="width:${Math.min(100,tot.c*4/tK*100)}%;background:var(--acc)"></span><span style="width:${Math.min(100,tot.f*9/tK*100)}%;background:var(--hot)"></span></div>
     <div style="font-size:12px;color:var(--mut);margin-top:6px">P ${Math.round(tot.p)} g · C ${Math.round(tot.c)} g · G ${Math.round(tot.f)} g · fibras ${Math.round(tot.fi)} g</div>
     <div class="row" style="margin-top:8px;font-size:12px;color:var(--mut)"><span>💰 Custo estimado do dia: <b style="color:var(--txt)">${brl(tot.r)}</b> · ≈ ${brl(tot.r*30)}/mês</span></div>
+    <button class="cheapbtn ${P.simples?'on':''}" id="dSimp">🔁 ${P.simples?'Dieta simples ligada · voltar a variar':'Simplificar: mesmos itens todos os dias'}</button>
+    ${P.simples?'<div style="font-size:12px;color:var(--mut);margin-top:6px;line-height:1.45">Os mesmos alimentos todos os dias, o que facilita as compras e permite preparar tudo de uma vez. Só a quantidade de carboidrato muda entre dia de treino e de descanso. O cardápio ainda muda na virada do mês.</div>':''}
     <button class="cheapbtn ${P.barato?'on':''}" id="dCheap">💰 ${P.barato?'Modo econômico ligado · voltar ao normal':'Sugerir opções mais baratas'}</button>
     ${tot.p<T.prot*0.9?`<div style="font-size:12px;color:var(--hot);margin-top:6px">Proteína ${Math.round(tot.p)} g de ${T.prot} g: com essas restrições fica difícil bater a meta só com comida. Um suplemento proteico (ex.: proteína de ervilha) ou trocas por fontes mais proteicas ajudam.</div>`:''}</div>`;
   day.forEach(m=>{
@@ -1765,6 +1768,7 @@ function renderDiet(){
   box.querySelectorAll('.food').forEach(b=>b.onclick=()=>openFoodSwap(P,T,b.dataset.m,+b.dataset.si));
   $('#dEdit').onclick=()=>renderDietForm(P);
   box.querySelectorAll('[data-mt]').forEach(i=>i.onchange=()=>{ const v=i.value; P.horas=P.horas||{}; if(v) P.horas[i.dataset.mt]=v; else delete P.horas[i.dataset.mt]; ls.set('pace_diet',P); toast(v?`Horário salvo: ${v}`:'Horário sugerido restaurado'); renderDiet(); });
+  $('#dSimp').onclick=()=>{ P.simples=!P.simples; ls.set('pace_diet',P); if(P.simples){ const sw=ls.get('pace_diet_sw')||{}; Object.keys(sw).forEach(k=>{ if(!k.startsWith('*|')) delete sw[k]; }); ls.set('pace_diet_sw',sw); } renderDiet(); toast(P.simples?'Mesmos itens todos os dias':'Cardápio variado restaurado'); };
   $('#dCheap').onclick=()=>{ P.barato=!P.barato; ls.set('pace_diet',P); renderDiet(); toast(P.barato?'Cardápio montado com opções mais baratas':'Cardápio normal restaurado'); };
 }
 function openFoodSwap(P,T,mk,si){
@@ -1782,7 +1786,7 @@ function openFoodSwap(P,T,mk,si){
     <button class="cheapbtn" id="fsCheap">💰 Sugerir opções mais baratas</button>
     <div class="lbl" style="margin-top:14px" id="fsLbl">Trocar por</div>
     <div class="swlist" id="fsList">${list()}</div>
-    <label style="display:flex;gap:10px;align-items:center;margin-top:14px;font-size:14px"><input type="checkbox" id="fsAll" style="width:20px;height:20px"> Aplicar em todos os dias</label>
+    <label style="display:flex;gap:10px;align-items:center;margin-top:14px;font-size:14px"><input type="checkbox" id="fsAll" style="width:20px;height:20px" ${P.simples?'checked':''}> Aplicar em todos os dias</label>
     <div class="actions">${cur.swapped?'<button class="btn danger" id="fsReset">Voltar ao original</button>':''}<button class="btn sec" id="fsC">Fechar</button></div>`);
   $('#fsC').onclick=closeSheet;
   const bind=()=>$('#sheet').querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{
@@ -1797,7 +1801,7 @@ function openFoodSwap(P,T,mk,si){
 }
 function renderDietForm(prev){
   const pr=ls.get('pace_profile')||{};
-  const P=Object.assign({sexo:pr.sexo||'M', idade:pr.idade||'', peso:pr.peso||weight||'', altura:pr.altura||'', obj:({definicao:'perder',massa:'ganhar',forca:'ganhar'})[pr.obj]||'manter', trab:'sentado', treino:[1,2,3,4,5], ref:'5', restr:[], saude:[], horas:{}, barato:false}, prev||{}); if(!P.saude) P.saude=[]; P.horas={...(P.horas||{})};
+  const P=Object.assign({sexo:pr.sexo||'M', idade:pr.idade||'', peso:pr.peso||weight||'', altura:pr.altura||'', obj:({definicao:'perder',massa:'ganhar',forca:'ganhar'})[pr.obj]||'manter', trab:'sentado', treino:[1,2,3,4,5], ref:'5', restr:[], saude:[], horas:{}, barato:false, simples:false}, prev||{}); if(!P.saude) P.saude=[]; P.horas={...(P.horas||{})};
   P.ref=String(P.ref);
   const seg=(k,opts)=>`<div class="seg" data-k="${k}">${Object.entries(opts).map(([v,t])=>`<button data-v="${v}" class="${String(P[k])===v?'on':''}">${t}</button>`).join('')}</div>`;
   $('#dietBox').innerHTML=`<div class="card form">
@@ -1816,6 +1820,8 @@ function renderDietForm(prev){
     <div class="store" style="text-align:left;margin:8px 0 0">O cardápio passa a priorizar alimentos que ajudam e a evitar os que atrapalham, com dicas para cada foco. Não substitui tratamento: doença renal, gestação, diabetes com insulina, ferritina alta e outras condições exigem nutricionista e médico.</div>
     <label class="f">Restrições alimentares</label><div class="seg multi" data-m="restr">${Object.entries(RESTR).map(([k,[t]])=>`<button data-v="${k}" class="${P.restr.includes(k)?'on':''}">${t}</button>`).join('')}</div>
     <div class="store" style="text-align:left;margin:8px 0 0">Alimentos com a restrição marcada são trocados automaticamente por um equivalente (ex.: leite → zero lactose, pão → tapioca/pão sem glúten).</div>
+    <label class="f">Praticidade</label><button class="cheapbtn ${P.simples?'on':''}" id="dSim" type="button">🔁 ${P.simples?'Mesmos itens todos os dias: ligado':'Simplificar: mesmos itens todos os dias'}</button>
+    <div class="store" style="text-align:left;margin:8px 0 0">Repete os mesmos alimentos em todos os dias da semana: lista de compras menor e preparo de uma vez só (marmitas). Só a quantidade muda nos dias de treino.</div>
     <label class="f">Orçamento</label><button class="cheapbtn ${P.barato?'on':''}" id="dBar" type="button">💰 ${P.barato?'Opções mais baratas: ligado':'Sugerir opções mais baratas'}</button>
     <div class="store" style="text-align:left;margin:8px 0 0">Monta o cardápio priorizando os alimentos que custam menos por grama de proteína, carboidrato e gordura (ex.: ovo, frango, feijão, arroz, banana), mantendo as metas. Preços médios estimados.</div>
     <div class="store" id="dErr" style="color:var(--bad);text-align:left;margin:10px 0 0"></div>
@@ -1823,6 +1829,7 @@ function renderDietForm(prev){
   const horas=()=>{ $('#dHoras').innerHTML=MEALSET[P.ref].map(([k])=>`<label>${MEALS[k][1]} ${MEALS[k][0]}<input type="time" data-h="${k}" value="${P.horas[k]||MTIME[P.ref][k]}"></label>`).join('');
     $('#dHoras').querySelectorAll('[data-h]').forEach(i=>i.onchange=()=>{ if(i.value && i.value!==MTIME[P.ref][i.dataset.h]) P.horas[i.dataset.h]=i.value; else delete P.horas[i.dataset.h]; }); };
   horas();
+  $('#dSim').onclick=()=>{ P.simples=!P.simples; const b=$('#dSim'); b.classList.toggle('on',P.simples); b.textContent='🔁 '+(P.simples?'Mesmos itens todos os dias: ligado':'Simplificar: mesmos itens todos os dias'); };
   $('#dBar').onclick=()=>{ P.barato=!P.barato; const b=$('#dBar'); b.classList.toggle('on',P.barato); b.textContent='💰 '+(P.barato?'Opções mais baratas: ligado':'Sugerir opções mais baratas'); };
   document.querySelectorAll('#dietBox .seg:not(.multi)').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{ P[g.dataset.k]=b.dataset.v; g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b)); if(g.dataset.k==='ref') horas(); }));
   document.querySelectorAll('#dietBox .seg.multi').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{ const k=g.dataset.m, v=k==='treino'?+b.dataset.v:b.dataset.v; const a=P[k]; const i=a.indexOf(v); if(i>=0) a.splice(i,1); else a.push(v); if(k==='restr' && v==='vegano' && i<0 && !a.includes('vegetariano')){} b.classList.toggle('on',i<0); }));
